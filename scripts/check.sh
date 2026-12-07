@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Usage: scripts/check.sh <kotlinVersion> <expect: pass|fail> <gradle task...>
 set -u
+cd "$(dirname "$0")/.."
 
 if [ "$#" -lt 3 ]; then
   echo "Usage: $0 <kotlinVersion> <pass|fail> <gradle task...>" >&2
