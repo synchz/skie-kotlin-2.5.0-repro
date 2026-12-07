@@ -9,19 +9,19 @@ jobs:
   linux-config:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       # Configuration only: iOS targets are disabled on Linux through
       # kotlin.native.ignoreDisabledTargets.
       - name: Kotlin 2.5.0 must fail with the SKIE error
         run: scripts/check.sh 2.5.0 fail :shared:tasks
       - name: Kotlin 2.4.21 must pass
         run: scripts/check.sh 2.4.21 pass :shared:tasks
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: logs-linux-config
@@ -29,19 +29,19 @@ jobs:
 
   macos-link:
     # The Kotlin/Native iOS link needs macOS.
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Kotlin 2.5.0 must fail with the SKIE error
         run: scripts/check.sh 2.5.0 fail :shared:linkDebugFrameworkIosSimulatorArm64
       - name: Kotlin 2.4.21 must pass
         run: scripts/check.sh 2.4.21 pass :shared:linkDebugFrameworkIosSimulatorArm64
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: logs-macos-link
