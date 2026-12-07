@@ -16,7 +16,9 @@ check() {
     return
   fi
   for s in "$@"; do
-    if ! grep -qF -- "$s" "$log"; then
+    local flags=-qF
+    case "$s" in "Gradle exit code: "*) flags=-qFx ;; esac
+    if ! grep "$flags" -- "$s" "$log"; then
       echo "FAILED: $log (missing: $s)"
       ok=0
     fi

@@ -32,6 +32,7 @@ jobs:
         if: always()
         run: |
           for f in logs/try-*.log; do
+            [ -e "$f" ] || continue
             {
               echo "### $f"
               echo '```'
