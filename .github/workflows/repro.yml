@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  linux-config:
+  swift-export:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,34 +15,28 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      # Configuration only: iOS targets are disabled on Linux through
-      # kotlin.native.ignoreDisabledTargets.
-      - name: Kotlin 2.5.0 must fail with the SKIE error
-        run: scripts/check.sh 2.5.0 fail :shared:tasks
-      - name: Kotlin 2.4.21 must pass
-        run: scripts/check.sh 2.4.21 pass :shared:tasks
+      - name: Kotlin 2.5.0, SKIE on
+        run: scripts/try.sh 2.5.0 :shared:tasks --all
+      - name: Kotlin 2.5.0, SKIE off
+        run: scripts/try.sh 2.5.0 :shared:tasks --all -PuseSkie=false
+      - name: Kotlin 2.4.21, SKIE on
+        run: scripts/try.sh 2.4.21 :shared:tasks --all
+      - name: Assert recorded outcomes
+        run: scripts/assert-swift-export.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: logs-linux-config
+          name: logs
           path: logs/
-
-  macos-link:
-    # The Kotlin/Native iOS link needs macOS.
-    runs-on: macos-14
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
-      - name: Kotlin 2.5.0 must fail with the SKIE error
-        run: scripts/check.sh 2.5.0 fail :shared:linkDebugFrameworkIosSimulatorArm64
-      - name: Kotlin 2.4.21 must pass
-        run: scripts/check.sh 2.4.21 pass :shared:linkDebugFrameworkIosSimulatorArm64
-      - uses: actions/upload-artifact@v4
+      - name: Summary
         if: always()
-        with:
-          name: logs-macos-link
-          path: logs/
+        run: |
+          for f in logs/try-*.log; do
+            {
+              echo "### $f"
+              echo '```'
+              grep 'Gradle exit code' "$f"
+              grep -m1 -A 15 'What went wrong' "$f" || true
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
