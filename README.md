@@ -4,6 +4,8 @@ Companion repo for the article "Kotlin 2.5.0 Stable Is Out. Don't Move Your SKIE
 
 As of 7 December 2026, SKIE 0.10.16 is the newest SKIE on Maven Central and its supported list ends at Kotlin 2.4.21. Kotlin 2.5.0 was released on 2 December 2026.
 
+Related article: [Medium](https://medium.com/@ai.prikshit/kotlin-2-5-0-stable-is-out-dont-move-your-skie-app-yet-798c346dbdfd) and [DEV](https://dev.to/prikshit/kotlin-250-stable-is-out-dont-move-your-skie-app-off-the-objective-c-framework-yet-4god).
+
 ## Results
 
 | Kotlin | Where it ran | Task | Result |
